@@ -4,6 +4,7 @@ import { openTrackedTask } from './tracker-task-details.mjs';
 import { askButton, decorateSlide } from './slide-standard.mjs?v=panel-trim-2';
 import { openWorkshop, renderOpportunities } from './workshop.mjs';
 import { renderProgressDashboard } from './progress-dashboard.mjs';
+import { mountPageInstructions } from './page-instructions.mjs?v=20261214';
 
 const betaWorkspace = document.documentElement.dataset.executiveBeta === 'true';
 let pendingBetaWrites = Promise.resolve();
@@ -741,6 +742,7 @@ function render(number) {
   controls.replaceChildren();
   stage.hidden = number === 13;
   roadmap.hidden = number !== 13;
+  mountPageInstructions({number, screen, container: review, signal: screenEvents.signal});
   if (number === 13) {
     scope.textContent = 'Executive evaluation. Use sample information.';
     showRoadmap(screen);
